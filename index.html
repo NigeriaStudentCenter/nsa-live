@@ -8,9 +8,9 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;background:var(--deep);color:var(--text);font:18px/1.5 "Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
 header{padding:16px 22px;background:var(--green);border-bottom:4px solid var(--gold);font-weight:700}
-main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:28px 20px 36px;display:flex;flex-direction:column;gap:20px}
-h1{font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}p{margin:0;color:var(--soft)}
-.go{display:block;width:100%;text-align:left;text-decoration:none;border:0;cursor:pointer;font:inherit;border-radius:16px;padding:22px}
+main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:20px 20px 36px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(1.45rem,6.4vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}p{margin:0;color:var(--soft)}
+.go{display:block;width:100%;text-align:left;text-decoration:none;border:0;cursor:pointer;font:inherit;border-radius:16px;padding:18px 20px}
 .go b{display:block;font-size:1.45rem;line-height:1.2}.go span{display:block;margin-top:6px}
 #join{background:var(--gold);color:#1c1400}#woman{background:var(--purple);color:#fff}
 .go:active{transform:translateY(1px)}:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -19,11 +19,14 @@ h1{font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.15;margin:0;text-wrap:balanc
 #outside button,#outside a{font:inherit;font-weight:700;border-radius:12px;padding:14px 18px;border:0;cursor:pointer;text-align:center;text-decoration:none}
 #copy,#android{background:var(--gold);color:#1c1400}#anyway{background:none;color:var(--text);text-decoration:underline!important}
 #typed{font-weight:700;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+#film{position:relative;border-radius:16px;overflow:hidden;background:#052416;aspect-ratio:16/9}#film video{width:100%;height:100%;display:block;object-fit:cover}
+#stop{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(3,17,10,.72);cursor:pointer;display:grid;place-items:center;padding:0}#stop svg{width:18px;height:18px;fill:#fff}
 [hidden]{display:none!important}
 </style></head><body>
 <header>Nigeria Student Ambassador</header>
 <main>
  <h1>Join the show with Dr&nbsp;John&nbsp;Aikeremiokha</h1>
+ <div id="film"><video id="show" src="show.mp4" poster="show.jpg" width="1280" height="720" muted loop playsinline autoplay preload="metadata" aria-label="A 10 second film about the show, without sound: live events in Nigeria, daily news discussed, and helping women grow their value."></video><button id="stop" aria-label="Pause the film"><svg viewBox="0 0 18 18" aria-hidden="true"><path d=""/></svg></button></div>
  <a class="go" id="join" href="https://nigeriastudentcenter.github.io/nsa-guest/#Xl-jClhxlz1nRCBk4ivjqR"><b>Join the show</b><span>Come on with your camera, or with voice only. The host sees you first. Viewers see and hear you only when you are brought on.</span></a>
  <section id="outside" hidden aria-live="polite" tabindex="-1">
   <h2>One more step: open this page in your browser</h2>
@@ -35,12 +38,16 @@ h1{font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.15;margin:0;text-wrap:balanc
   <a id="anyway" href="https://nigeriastudentcenter.github.io/nsa-guest/#Xl-jClhxlz1nRCBk4ivjqR">Try it here anyway</a>
  </section>
  <a class="go" id="woman" href="https://highvaluewoman.bsoedu.org/assessment/"><b>High Value Woman</b><span>Take the free assessment.</span></a>
- <p>If the studio is closed when you join, keep the page open. You will come in when it opens. The show may be recorded and streamed live.</p>
+ <p id="about">This is a regular show where we broadcast live events in Nigeria, discuss daily news reports, and share ways we can improve the value of women.</p>
+ <p>If the studio is closed when you join, keep the page open. You will come in when it opens. The show may be recorded and streamed live. The women in the film are computer-made pictures.</p>
 </main>
 <script>
 'use strict';
 const $ = id => document.getElementById(id), ua = navigator.userAgent, here = location.origin + location.pathname;
 const inside = [[/musical_ly|BytedanceWebview|TikTok|trill/i, 'TikTok'], [/Instagram/i, 'Instagram'], [/FBAN|FBAV|FB_IAB/i, 'Facebook']].find(([r]) => r.test(ua))?.[1];
+const film = $('show'), mark = () => { $('stop').firstChild.firstChild.setAttribute('d', film.paused ? 'M4 2l12 7-12 7z' : 'M3 2h4v14H3zM11 2h4v14h-4z'); $('stop').setAttribute('aria-label', film.paused ? 'Play the film' : 'Pause the film'); };
+film.onplay = film.onpause = mark; mark(); $('stop').onclick = () => film.paused ? film.play() : film.pause();
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.autoplay = false; film.pause(); }
 if (inside) {
   $('app').textContent = inside; $('typed').textContent = here.replace(/^https?:\/\//, '').replace(/\/$/, '');
   if (/Android/i.test(ua)) { $('android').hidden = false; $('android').href = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(here) + ';end'; }
